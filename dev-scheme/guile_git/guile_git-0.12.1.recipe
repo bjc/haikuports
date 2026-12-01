@@ -10,12 +10,13 @@ LICENSE="GNU GPL v3"
 REVISION="1"
 SOURCE_URI="https://codeberg.org/guile-git/guile-git/archive/v$portVersion.tar.gz"
 SOURCE_DIR="guile-git"
-CHECKSUM_SHA256="596575da1a79570fe63b8109315bd28a7dfacc6bf00f75816f18ceb51b24b7a1"
+CHECKSUM_SHA256="413f5e29272653143840d48bb9aa235dd1418cdd6565b3a1f6b1dad4d6dd03f4"
 
 ARCHITECTURES="all !x86_gcc2"
 SECONDARY_ARCHITECTURES="x86"
 
 GUILE_VERSION=3.0
+LIBGIT_VERSION=1.8
 
 PROVIDES="
 	guile_git$secondaryArchSuffix = $portVersion
@@ -24,17 +25,18 @@ PROVIDES="
 REQUIRES="
 	haiku$secondaryArchSuffix
 	guile >= ${GUILE_VERSION}
-	bytestructures_guile
+	bytestructures${secondaryArchSuffix}_guile
+	lib:libgit2$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
 	haiku${secondaryArchSuffix}_devel
 	devel:libguile_$GUILE_VERSION$secondaryArchSuffix
-        devel:libgit2$secondaryArchSuffix
 	devel:libpcre$secondaryArchSuffix
+        devel:libgit2$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix
-	openssl${secondaryArchSuffix}_devel
 	bytestructures_guile
+	openssl${secondaryArchSuffix}_devel
 	"
 
 BUILD_PREREQUIRES="
@@ -48,19 +50,30 @@ BUILD_PREREQUIRES="
 	cmd:pkg_config$secondaryArchSuffix
 	"
 
+PATCH()
+{
+    pwd
+	sed -ie \
+		"s,@LIBGIT2_LIBDIR@/libgit2,@LIBGIT2_LIBDIR@/libgit2.so.$LIBGIT_VERSION," \
+		git/configuration.scm.in
+}
+
 BUILD()
 {
-    autoreconf -vif
-    runConfigure ./configure
-    make $jobArgs
+	autoreconf -vif
+	runConfigure ./configure
+	make $jobArgs
 }
 
 INSTALL()
 {
-    DESTDIR=$prefix make install
+	make install
+	# "share" is explicitly encoded in Makefile.am which doesn't
+	# honor the --datarootdir configure flag.
+	mv $prefix/share $prefix/data
 }
 
 TEST()
 {
-    make check
+	make check
 }

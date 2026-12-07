@@ -47,10 +47,12 @@ BUILD_REQUIRES="
 	guile_json$secondaryArchSuffix
 	guile_lzlib$secondaryArchSuffix
 	guile_semver$secondaryArchSuffix
-	# i broke the package manager again?
-	#guile_sqlite3$secondaryArchSuffix
+	guile_sqlite3$secondaryArchSuffix
 	guile_zlib$secondaryArchSuffix
+	devel:libgcrypt$secondaryArchSuffix
         devel:libgit2$secondaryArchSuffix
+        devel:libsqlite3$secondaryArchSuffix
+	devel:libz$secondaryArchSuffix
 	"
 
 BUILD_PREREQUIRES="

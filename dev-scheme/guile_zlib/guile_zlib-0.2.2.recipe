@@ -6,7 +6,7 @@ COPYRIGHT="Mathieu Othacehe
 Ludovic Courtès"
 LICENSE="GNU GPL v3"
 REVISION="1"
-SOURCE_URI="https://codeberg.org/guile-compression/guile-zlib/archive/v0.2.2.tar.gz"
+SOURCE_URI="https://codeberg.org/guile-compression/guile-zlib/archive/v$portVersion.tar.gz"
 SOURCE_DIR="guile-zlib"
 CHECKSUM_SHA256="6f6cca4b32ca79f3f4627cdb7ea68569a3cc38be60468991e2b5c085783e38c1"
 
@@ -34,7 +34,6 @@ BUILD_REQUIRES="
 BUILD_PREREQUIRES="
 	cmd:aclocal
 	cmd:autoreconf
-	cmd:awk
 	cmd:make
 	cmd:pkg_config$secondaryArchSuffix
 	"

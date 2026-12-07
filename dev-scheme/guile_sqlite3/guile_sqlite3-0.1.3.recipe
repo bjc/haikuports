@@ -15,7 +15,7 @@ SECONDARY_ARCHITECTURES="x86"
 GUILE_VERSION=3.0
 
 PROVIDES="
-	guile_json$secondaryArchSuffix = $portVersion
+	guile_sqlite3$secondaryArchSuffix = $portVersion
 	"
 
 REQUIRES="
@@ -33,7 +33,6 @@ BUILD_REQUIRES="
 BUILD_PREREQUIRES="
 	cmd:aclocal
 	cmd:autoreconf
-	cmd:awk
 	cmd:make
 	cmd:pkg_config$secondaryArchSuffix
 	"

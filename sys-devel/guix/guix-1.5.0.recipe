@@ -40,15 +40,17 @@ BUILD_REQUIRES="
 	devel:libguile_$GUILE_VERSION$secondaryArchSuffix
 	devel:libgc$secondaryArchSuffix
 	devel:libgmp$secondaryArchSuffix
-	bytestructures_guile
-	guile_gcrypt
-	guile_git
-        guile_gnutls
-	guile_json
-	guile_lzlib
-	guile_semver
-	guile_sqlite3
-	guile_zlib
+	bytestructures_guile$secondaryArchSuffix
+	guile_gcrypt$secondaryArchSuffix
+	guile_git$secondaryArchSuffix
+        guile_gnutls$secondaryArchSuffix
+	guile_json$secondaryArchSuffix
+	guile_lzlib$secondaryArchSuffix
+	guile_semver$secondaryArchSuffix
+	# i broke the package manager again?
+	#guile_sqlite3$secondaryArchSuffix
+	guile_zlib$secondaryArchSuffix
+        devel:libgit2$secondaryArchSuffix
 	"
 
 BUILD_PREREQUIRES="
@@ -57,13 +59,15 @@ BUILD_PREREQUIRES="
 	cmd:autoreconf
 	cmd:g++
 	cmd:gcc
+	cmd:git
 	cmd:make
+	cmd:makeinfo >= 7
 	cmd:pkg_config$secondaryArchSuffix
 	"
 
 BUILD()
 {
-	autoreconf -vif
+	./bootstrap
 	runConfigure ./configure --with-courage
 	make $jobArgs
 }

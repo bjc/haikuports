@@ -1,0 +1,79 @@
+SUMMARY="Functional package manager for installed software packages and versions"
+DESCRIPTION="GNU Guix is a functional package manager for the GNU
+system, and is also a distribution thereof. Besides the usual package
+management features, it also supports transactional upgrades and
+roll-backs, per-user profiles, and much more. It is based on the Nix
+package manager."
+HOMEPAGE="https://www.gnu.org/software/guix"
+COPYRIGHT="Ludovic Courtès"
+LICENSE="GNU GPL v3"
+REVISION="1"
+SOURCE_URI="https://codeberg.org/guix/guix/archive/v$portVersion.tar.gz"
+SOURCE_DIR="guix"
+CHECKSUM_SHA256="92953a8856987033e700d60b800ce1bf9d5047c205a117851f2e4212cb459032"
+
+ARCHITECTURES="all !x86_gcc2"
+SECONDARY_ARCHITECTURES="x86"
+
+GUILE_VERSION=3.0
+
+PROVIDES="
+	guix$secondaryArchSuffix = $portVersion
+	"
+
+REQUIRES="
+	haiku$secondaryArchSuffix
+	bytestructures_guile
+	guile >= ${GUILE_VERSION}
+	guile_gcrypt
+	guile_git
+	guile_gnutls
+	guile_json
+	guile_lzlib
+	guile_semver
+	guile_sqlite3
+	guile_zlib
+	"
+
+BUILD_REQUIRES="
+	haiku${secondaryArchSuffix}_devel
+	devel:libguile_$GUILE_VERSION$secondaryArchSuffix
+	devel:libgc$secondaryArchSuffix
+	devel:libgmp$secondaryArchSuffix
+	bytestructures_guile
+	guile_gcrypt
+	guile_git
+        guile_gnutls
+	guile_json
+	guile_lzlib
+	guile_semver
+	guile_sqlite3
+	guile_zlib
+	"
+
+BUILD_PREREQUIRES="
+	cmd:aclocal
+	cmd:autopoint
+	cmd:autoreconf
+	cmd:g++
+	cmd:gcc
+	cmd:make
+	cmd:pkg_config$secondaryArchSuffix
+	"
+
+BUILD()
+{
+	autoreconf -vif
+	runConfigure ./configure --with-courage
+	make $jobArgs
+}
+
+INSTALL()
+{
+	make install
+}
+
+TEST()
+{
+	make check
+}
